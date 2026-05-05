@@ -1,0 +1,261 @@
+/*Color pallet
+    beige: #E3DCD2
+    salmon: #CC8B65
+    dark green: #013328
+    black: #100C0D
+*/
+
+.contentBackgound{
+    background: linear-gradient(90deg, #CC8B65 0%, #E3DCD2 7%, #E3DCD2 93%, #CC8B65 100%); width: 100vw
+}
+
+
+.title{
+    font-family: Integralcf_Regular;
+    font-weight: bolder;
+    font-size: xx-large;
+    text-align: center;
+}
+
+.contenedor{
+    background-color: white;
+    border : 5px;
+    margin: 9.63vw auto 9.6vw auto;
+    width: 60%;
+    padding: 10px 0px 40px 0px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #100C0D;
+    align-items: center;
+}
+.contenedor#ClientesSearch{
+    margin: 4.4vw auto 4.4vw auto;
+}
+.contenedor#contenedorFacturasLista{
+    margin: 2vw auto 2vw auto;
+}
+.contenedor#createClient{
+    margin: 4.9vw auto 4.9vw auto;
+}
+.contenedor#editUser{
+    margin: 5.3vw auto 5.2vw auto;
+}
+.contenedor#editClient{
+    margin: 4.7vw auto 4.6vw auto;
+}
+.contenedor#editProduct{
+    margin: 5.25vw auto 5.3vw auto;
+}
+.contenedor#productosSearch{
+    margin: 3.2vw auto 3.3vw auto;
+}
+.contenedor#createProducto{
+    margin: 4.8vw auto 4.8vw auto;
+}
+.contenedor#addProvedor{
+    margin: 5.5vw auto 5.6vw auto;
+}
+.contenedor#listProveedores{
+    margin: 7.8vw auto 7.5vw auto;
+
+}
+
+.contenedor#Login{
+    display: block;
+    margin: 10.4vh auto 10.5vh auto;
+    width: fit-content;
+    padding: 15px;
+    height: fit-content;
+}
+
+.contenedorFactura{
+    display: flex;
+    background-color: white;
+    dsplay: block;
+    margin: 14vh auto 14vh auto;
+    width: fit-content;
+    padding: 10px 0px 40px 0px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #d0d0d0;
+    align-items: center;
+}
+
+
+label{
+    color:black;
+    font-family: Gopher, sans-serif;
+    display: inline-block;
+    margin: 1vw auto;
+    font-size: small;
+
+}
+.submit-button {
+    background-color: #013328; /* Change this color to the desired color */
+    color: #ffffff; /* Text color */
+    border: none;
+    padding: 7px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    font-family: Gopher;
+}
+
+.inputbox{
+    position: relative;
+    padding: 20px;
+}
+.editInputBox{
+    display: flex;
+    flex-direction: column;
+}
+
+.inputbox input {
+    padding: 10px;
+    width: fit-content;
+    border: none;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.register{
+    text-align: center;
+}
+
+.submit-button:hover {
+    background-color: #CC8B65;
+    color: white;
+}
+.clienteName{
+    font-family: Gopher;
+    color: #CC8B65;
+    text-align: center;
+}
+
+.verticalFlex{
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.titleH2{
+    font-family: Integralcf_Regular;
+    font-size: x-large;
+    text-align: center;
+    padding-top: 20px;
+}
+table {
+    width: 80%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+tr{
+    border-radius: 20px;
+}
+td{
+    font-family: GopherThin;
+}
+th {
+    font-weight: bold;
+    text-align: center;
+}
+th, td {
+    font-family: Gopher;
+    padding: 10px;
+    text-align: center;
+    font-weight: 450;
+}
+.total td {
+    font-weight: bold;
+
+}
+
+.h2-links{
+    font-family: GopherThin;
+    font-weight: 450;
+    font-size: large;
+    text-align: center;
+}
+h3{
+    font-family: Gopher;
+}
+a{
+    color: #CC8B65;
+}
+a:hover{
+    color: #013328;
+}
+
+.inputCrearCliente{
+    margin-top: 20px;
+    background-color: #013328;
+    color: black;
+}
+tbody tr:nth-child(even) {
+    background-color: #f3ded5;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #e5c9ba;
+}
+
+thead tr, .total{
+    background-color: #CC8B65;
+}
+.total{
+    font-family: GopherBold;
+
+}
+.factura-detail{
+    font-family: GopherBold;
+    text-align: center;
+    margin: 0px 20px 0px 20px;
+    overflow-y: scroll;
+    height: 50vh;
+    width: auto;
+}
+.facturaText{
+    font-family: Gopher;
+}
+select{
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: auto;
+    background-color: #fff;
+}
+.imgIndex{
+
+    width: 22vh;
+    height: auto;
+    margin-right: auto;
+    border-radius: 50%;
+}
+
+
+@font-face {
+    font-family: Gopher;
+    src: url("fonts/GopherText-Regular.otf");
+}
+@font-face {
+    font-family: GopherMedium;
+    src: url("fonts/GopherText-Medium.otf");
+}
+@font-face {
+    font-family: GopherThin;
+    src: url("fonts/GopherText-Thin.otf");
+}
+@font-face {
+    font-family: Integralcf_Regular;
+    src: url("fonts/Integralcf-Regular.otf");
+}
+@font-face {
+    font-family: Integralcf_demiBold;
+    src: url("fonts/Integralcf-Demibold.otf");
+}

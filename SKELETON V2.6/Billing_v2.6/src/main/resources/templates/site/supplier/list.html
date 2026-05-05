@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Proveedores</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="listProveedores">
+    <h1 class="title">Lista de Proveedores</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Permisos</th>
+            <th>Eliminar</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="s : ${supplierList}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.role}"></td>
+            <td>
+                <div th:if="${s.state}">
+                    <form action="/userC/deactivate" method="post">
+                        <input type="hidden" name="supplier_id" th:value="${s.userId}" />
+                        <button class="submit-button">Desactivar</button>
+                    </form>
+                </div>
+                <div th:unless="${s.state}">
+                    <form action="/userC/activate" method="post">
+                        <input type="hidden" name="supplier_id" th:value="${s.userId}" />
+                        <button class="submit-button" type="submit">Activar</button>
+                    </form>
+                </div>
+            </td>
+            <td>
+                <form action="/invoiceC/delete" method="get">
+                    <input type="hidden" name="supplier_id" th:value="${s.userId}" />
+                    <button class="submit-button">X</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div>
+        <h3 class="h2-links">Registrar nuevo Proveedor <a href="/userC/create">aqui</a>.</h3>
+    </div>
+</div>
+<header th:replace="~{fragments/footer :: footer}"></header>
+</body>
+</html>

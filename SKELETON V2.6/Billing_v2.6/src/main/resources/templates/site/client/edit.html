@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Cliente</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="editClient">
+    <div class="inputbox">
+        <form action="/clientC/edit" method="post" th:object="${clientEdit}">
+            <h2 class="title">Editar Cliente</h2>
+
+            <input type="hidden" id="clientId" name="clientId" th:value="*{clientId}" />
+
+            <input type="hidden" id="userId" name="userId" th:value="*{userByUserId.userId}" />
+
+            <div class="form-group">
+                <label for="id">Id:</label>
+                <input style="margin-left: 3vmin;" type="text" id="id" name="id" th:value="*{id}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name" th:value="*{name}" required />
+            </div>
+
+           <div class="form-group">
+               <label for="email">Correo:</label>
+               <input type="text" id="email" name="email" th:value="*{email}" required />
+           </div>
+
+          <div class="form-group">
+              <label for="phone">Teléfono:</label>
+              <input type="text" id="phone" name="phone" th:value="*{phone}" required />
+          </div>
+
+            <input type="submit" value="Guardar cambios" />
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

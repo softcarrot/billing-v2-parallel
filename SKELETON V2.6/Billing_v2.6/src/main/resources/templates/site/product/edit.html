@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Producto</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="editProduct">
+    <div class="inputbox">
+        <h2 class="title">Editar Producto</h2>
+        <form action="/productC/edit" method="post" th:object="${productEdit}">
+            <input type="hidden" id="productId" name="productId" th:value="*{productId}" />
+            <div class="form-group">
+                <label for="id">ID:</label>
+                <input style="margin-left: 3vmin;" type="text" id="id" name="id" th:value="*{id}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input style="margin-right: 1vmin;" type="text" id="name" name="name" th:value="*{name}" required />
+            </div>
+
+            <div class="form-group">
+                <label for="price">Precio:</label>
+                <input type="text" id="price" name="price" th:value="*{price}" required pattern="\d+(\.\d+)?" title="Ingrese un número válido"/>
+            </div>
+
+            <input type="submit" value="Guardar cambios" />
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

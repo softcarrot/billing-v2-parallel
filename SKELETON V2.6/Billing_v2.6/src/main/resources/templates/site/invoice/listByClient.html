@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Facturas</title>
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+    <link rel="stylesheet" href="/css/headerStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id ="contenedorFacturasLista">
+    <h1 class="title">Facturas</h1>
+    <!-- Iterar sobre cada transacción -->
+    <div class="factura-detail">
+        <div th:each="i : ${invoices}" class="factura">
+            <h2 class="titleH2">Factura</h2>
+            <div class="facturaText">
+                <p style="color: #CC8B65;">Cliente: <span th:text="${i.getClientByClientId().name}"></span></p>
+                <p>Fecha de Facturación: <span th:text="${i.date}"></span></p>
+                <p>Total de Factura: <span th:text="${i.total}"></span></p>
+            </div>
+            <td>
+                <form action="/invoice/pdf" method="get">
+                    <label>PDF</label>
+                    <input type="hidden" name="invoice_id" th:value="${i.invoiceId}" />
+                    <button class="submit-button" type="submit">Generar</button>
+                </form>
+            </td>
+            <td>
+                <form action="/invoiceC/xml" method="get">
+                    <label>XML</label>
+                    <input type="hidden" name="invoice_id" th:value="${i.invoiceId}" />
+                    <button class ="submit-button" type="submit">Generar</button>
+                </form>
+            </td>
+
+            <h3>Detalles de la Factura</h3>
+            <!-- Iterar sobre cada detalle de la factura -->
+            <table>
+                <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio Unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Iterar sobre cada detalle de la factura -->
+                <tr th:each="d : ${i.getInvoiceDetailsByInvoiceId()}">
+                    <td><span th:text="${d.getProductByProductId().name}"></span></td>
+                    <td><span th:text="${d.quantity}"></span></td>
+                    <td><span th:text="${d.getProductByProductId().price}"></span></td>
+                    <td><span th:text="${d.price}"></span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

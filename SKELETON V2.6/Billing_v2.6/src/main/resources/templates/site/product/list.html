@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/aboutStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="productosSearch">
+    <div th:if="${not #lists.isEmpty(productList)}">
+        <h1 class = "title">Productos</h1>
+        <div class = "inputbox">
+            <form action="/productC/searchProduct" method="get">
+                <input type="text" name="productFilter" placeholder="Buscar por codigo">
+                <button class ="submit-button" type="submit">Buscar Producto</button>
+            </form>
+        </div>
+        <h2 class = "titleH2">Resultado de la busqueda:</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Código de Barras</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productList}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.price}"></td>
+                <td>
+                    <form action="/productC/profile" method="post">
+                        <input type="hidden" name="product_id" th:value="${p.productId}" />
+                        <button class="submit-button">...</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/productC/delete" method="post">
+                        <input type="hidden" name="product_id" th:value="${p.productId}" />
+                        <button class="submit-button">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:unless="${not #lists.isEmpty(productList)}">
+        <h2 class="titleH2">RESULTADO VACÍO...</h2>
+    </div>
+    <div>
+        <h2 class="h2-links">Registrar nuevo producto <a href="/productC/create">aquí</a>.</h2>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

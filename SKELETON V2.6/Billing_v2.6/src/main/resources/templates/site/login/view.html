@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/aboutStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+
+<header th:replace="~{fragments/header :: header}"></header>
+<body>
+<div class = "contenedor" id="Login">
+    <div class="inputbox">
+        <form action="/loginC/login" th:object="${userToLogin}" method="post">
+            <h1 class = "title">Sign In</h1>
+            <figure>
+                <label style="margin-left: 3vmin;">Usuario</label>
+                <input type="text" th:field="*{name}" required>
+            </figure>
+            <figure>
+                <label>Contraseña</label>
+                <input type="password" th:field="*{password}" required>
+            </figure>
+            <button class="submit-button" type="submit">Sign in</button>
+            <nav class="register">
+                <p style="font-family: Gopher_thin">No tienes una cuenta? <a href="/userC/create">Regístrate</a></p>
+            </nav>
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Proveedor</title>
+    <link rel="stylesheet" href="/css/globalStyle.css">
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<div class="contenedor" id="addProvedor">
+    <div class="inputbox">
+        <form action="/userC/saveNewSupplier" method="post" th:object="${supplierNew}">
+            <h1 class="title">Agregar Proveedor</h1>
+            <div class="form-group">
+                <label style="color: #CC8B65;" for="id">ID:</label>
+                <input style="margin-left: 4vmin;" type="text" id="id" name="id" th:field="*{id}" required>
+            </div>
+            <div class="form-group">
+                <label style="color: #CC8B65;" for="name">Nombre:</label>
+                <input style="margin-left: 1vmin;" type="text" id="name" name="name" th:field="*{name}" required>
+            </div>
+            <div class="form-group">
+                <label style="color: #CC8B65;" for="password">Contraseña:</label>
+                <input  type="password" id="password" name="password" th:field="*{password}" required>
+            </div>
+            <input type = "submit" value="Agregar Proveedor">
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

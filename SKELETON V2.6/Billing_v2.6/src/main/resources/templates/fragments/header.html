@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <title>Header</title>
+</head>
+<body>
+<header th:fragment="header" class="header">
+    <div class="headerMainContainer">
+        <img class="logo" src="/images/logo_black.png"/>
+        <nav class="options">
+            <ul>
+                <li><a href="/informationC/show">About</a></li>
+                <li th:if="${session.userSession == null}"><a href="/start">Sign In</a></li>
+                <th:block th:if="${session.userSession != null}">
+                    <th:block th:if="${session.userSession.role == 'PRO'}">
+                        <!-- Contenido para usuario PRO -->
+                        <li class="drop_menu">
+                            <span>Servicios</span>
+                            <nav class="drop_options">
+                                <a href="/clientC/list">Clientes</a>
+                                <a href="/productC/list">Productos</a>
+                                <a href="/invoiceC/showAllInvoices">Facturas</a>
+                            </nav>
+                        </li>
+                        <li><a href="/invoiceC/create">Facturar</a></li>
+                        <li class="drop_menu">
+                            <span>Perfil</span>
+                            <nav class="drop_options">
+                                <a href="/userC/profile">Editar</a>
+                                <a class="signOut" href="/loginC/logout">Cerrar</a>
+                            </nav>
+                        </li>
+                    </th:block>
+                    <th:block th:if="${session.userSession.role == 'ADM'}">
+                        <!-- Contenido para usuario ADM -->
+                        <li><a href="/userC/list"   >Proveedores</a></li>
+                        <li class="drop_menu">
+                            <span>Perfil</span>
+                            <nav class="drop_options">
+                                <a href="/userC/profile">Editar</a>
+                                <a class="signOut" href="/loginC/logout">Cerrar</a>
+                            </nav>
+                        </li>
+                    </th:block>
+                </th:block>
+            </ul>
+        </nav>
+    </div>
+</header>
+</body>
+</html>
+

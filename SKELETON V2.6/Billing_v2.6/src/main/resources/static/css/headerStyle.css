@@ -1,0 +1,137 @@
+/*Color pallet
+    beige: #E3DCD2
+    salmon: #CC8B65
+    dark green: #013328
+    black: #100C0D
+*/
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.headerMainContainer{
+    height: auto;
+    width: 100vw;
+    color: white;
+    display: flex;
+    background: #100C0D;
+}
+
+.options{
+    display: flex;
+    font-size: large;
+    font-style: normal;
+    align-items: flex-end;
+    font-family: Gopher, sans-serif;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style-type: none;
+}
+
+li {
+    float: right;
+}
+
+li a, li span {
+    color: white;
+    display: block;
+    text-align: right;
+    text-decoration: none;
+    padding: 10px 15px 10px 30px ;
+}
+
+li a:hover, li span:hover{
+    color: #CC8B65;
+    cursor: pointer;
+    transition: color .2s ease-in;
+}
+
+li.drop_menu{
+    display: inline-block;
+}
+
+.drop_menu:hover .drop_options{
+    display: block;
+}
+
+.drop_options{
+    z-index: 1;
+    display: none;
+    position: absolute;
+    max-width: fit-content;
+    background-color: #100C0D;
+    border-radius: 0px 0px 10px 10px;
+}
+
+.drop_options a{
+    color: white;
+    display: block;
+    text-align: right;
+    padding: 12px 16px;
+    text-decoration: none;
+}
+
+.drop_options a:last-child{
+    border-radius: 0px 0px 10px 10px;
+}
+
+.drop_options a.signOut::after{
+    content: "\A sesión";
+    white-space: pre;
+}
+
+.drop_options a:hover{
+    color: white;
+    background-color: #1e5632;
+    transition: background-color .2s ease-in-out;
+}
+
+.drop_options a:not(hover){
+    transition: background-color .3s ease-in-out;
+}
+
+.logo{
+    width: 22vh;
+    height: auto;
+    margin-right: auto;
+    border-radius: 50%;
+    animation: rotation 10s linear infinite;
+}
+
+.logo:hover{
+    animation-play-state: paused;
+}
+
+@keyframes rotation{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(359deg);
+    }
+}
+
+@font-face {
+    font-family: Gopher;
+    src: url("fonts/GopherText-Regular.otf");
+}
+
+@font-face {
+    font-family: Gopher_thin;
+    src: url("fonts/GopherText-Thin.otf");
+}
+
+@font-face {
+    font-family: Integralcf_Regular;
+    src: url("fonts/Integralcf-Regular.otf");
+}
+
+@font-face {
+    font-family: Integralcf_demiBold;
+    src: url("fonts/Integralcf-Demibold.otf");
+}

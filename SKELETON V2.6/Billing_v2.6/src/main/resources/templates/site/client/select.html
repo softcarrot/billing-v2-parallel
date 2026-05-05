@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleccion de Cliente</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor">
+    <div th:if="${not #lists.isEmpty(clientSearchResponse)}">
+        <h2 class="title">Resultados de la busqueda:</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Cédula</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Acción</th> <!-- Nueva columna para el botón de selección -->
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${clientSearchResponse}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.phone}"></td>
+                <td>
+                    <!-- Botón de selección -->
+                    <form action="/clientC/selectedClient" method="post">
+                        <!-- Campo oculto con el ID del cliente -->
+                        <input type="hidden" name="client_id" th:value="${c.clientId}" />
+                        <button class="submit-button" type="submit">Seleccionar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:unless="${not #lists.isEmpty(clientSearchResponse)}">
+        <h2 class="h2-links">RESULTADO VACÍO...</h2>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

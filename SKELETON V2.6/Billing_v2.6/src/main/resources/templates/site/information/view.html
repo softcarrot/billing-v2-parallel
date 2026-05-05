@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/aboutStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+    <title>Acerca De...</title>
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contentBackgound">
+    <div class="container">
+        <h1 class="aboutH1s">Acerca De</h1>
+        <aside class="project-info" style="letter-spacing: 1.5px">
+            <p class="info-title"><strong>Proyecto I:</strong> Sistema Web Factura Electrónica Simplificada</p>
+            <p class="info-description">Este proyecto, desarrollado en el contexto del curso de Programación 4 (Código: EIF209) durante el periodo 2024-01, consiste en la creación de un sistema web en Java para la gestión de Facturas electrónicas. Los datos serán almacenados en una base de datos MySql.</p>
+            <p class="info-description">El sistema permite a personas físicas y jurídicas registrarse como Proveedores de bienes o servicios y emitir facturas electrónicas de las ventas realizadas a sus Clientes. Ambos, proveedores y clientes, deben estar previamente inscritos en los sistemas de Hacienda.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=RqRAHtt0GYA" target="_blank">Ver video informativo sobre facturación</a>
+        </aside>
+
+        <div>
+            <h1 class="aboutH1s">Equipo de Programadores</h1>
+        </div>
+        <div class="team">
+            <figure class="team-member" id="1">
+                <p>Isaac Felipe Brenes Calderón</p>
+                <p><strong>Cédula: </strong> 119040860</p>
+            </figure>
+            <figure class="team-member" id="2">
+                <p>Valentina Hernandez Quesada</p>
+                <p><strong>Cédula: </strong> 118710693</p>
+            </figure>
+            <figure class="team-member" id="3">
+                <p>Joel Ramírez Vargas</p>
+                <p><strong>Cédula: </strong>119020788</p>
+            </figure>
+        </div>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/css/footerStyle.css">
+</head>
+<body>
+<footer th:fragment="footer" class="footer" >
+    <div class="footerMainContainer">
+        <aside> <img class="sub_logo" src="/images/subLogo_black.png"/> </aside>
+        <aside> <h3>@ 2024, FJV Comp. All Rights Reserved</h3> </aside>
+        <aside class = "members">
+            <aside class="memberSection">
+                <img class="memberIcon" src="/images/1_vale.png"/>
+                <p class="membersName">VALEN</p>
+            </aside>
+            <aside class="memberSection" id="midMember">
+                <img class="memberIcon" src="/images/8_pipe.png"/>
+                <p class="membersName">FELIPE</p>
+            </aside>
+            <aside class="memberSection">
+                <img class="memberIcon" src="/images/10_joel.png"/>
+                <p class="membersName">JOEL</p>
+            </aside>
+        </aside>
+        <div class="footerEnd"> </div>
+    </div>
+</footer>
+</body>
+</html>

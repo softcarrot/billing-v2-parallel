@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Producto</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor">
+    <div th:if="${not #lists.isEmpty(productSearchResponse)}">
+        <h2 class ="titleH2">Resultados de la busqueda:</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Acción</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${productSearchResponse}">
+                <td th:text="${p.productId}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.price}"></td>
+                <td>
+                    <form action="/productC/selectedProduct" method="post">
+                        <input type="hidden" name="product_id" th:value="${p.productId}" />
+                        <button class="submit-button" type="submit">Seleccionar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${#lists.isEmpty(productSearchResponse)}">
+        <h2 class="titleH2">RESULTADO VACÍO...</h2>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

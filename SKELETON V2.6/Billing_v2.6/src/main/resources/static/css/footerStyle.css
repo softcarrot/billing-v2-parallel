@@ -1,0 +1,80 @@
+/*Color pallet
+    beige: #E3DCD2
+    salmon: #CC8B65
+    dark green: #013328
+    black: #100C0D
+*/
+
+.footerMainContainer{
+    width: 100vw;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Gopher_thin;
+    background: linear-gradient(90deg, #100C0D 60%, #1E5632 100%);
+}
+
+h3{
+    font-weight: lighter;
+    margin-right: 20px;
+}
+
+.sub_logo{
+    width: 7.5vw;
+    height: auto;
+    border-radius: 50%;
+}
+
+.members{
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    align-items: center;
+    padding: 20px 20px 0px 20px;
+}
+
+.memberIcon{
+    width: 50px;
+    height: auto;
+}
+
+.memberSection{
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.membersName{
+    font-family: Gopher;
+    font-weight: lighter;
+}
+
+#midMember{
+    margin-left: .5em; margin-right: .5em
+}
+
+.footerEnd{
+    color: #1E5632;
+    padding: 5.5vh 26vw 5.5vh 0vw;
+}
+
+@font-face {
+    font-family: Gopher;
+    src: url("fonts/GopherText-Regular.otf");
+}
+
+@font-face {
+    font-family: Gopher_thin;
+    src: url("fonts/GopherText-Thin.otf");
+}
+
+@font-face {
+    font-family: Integralcf_Regular;
+    src: url("fonts/Integralcf-Regular.otf");
+}
+
+@font-face {
+    font-family: Integralcf_demiBold;
+    src: url("fonts/Integralcf-Demibold.otf");
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="ClientesSearch">
+    <div th:if="${not #lists.isEmpty(clientList)}">
+        <h1 class = "title">Clientes</h1>
+        <div class = "inputbox">
+            <form action="/clientC/searchClient" method="get">
+                <input type="text" name="clientFilter" placeholder="Buscar cliente">
+                <select name="searchType">
+                    <option value="name">Por Nombre</option>
+                    <option value="cedula">Por Cédula</option>
+                </select>
+                <button class="submit-button" type="submit">Buscar cliente</button>
+            </form>
+        </div>
+
+        <h2 class = "titleH2">Resultado de la busqueda:</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Editar</th>
+                <th>Facturas</th>
+                <th>Eliminar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${clientList}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.email}"></td>
+                <td th:text="${c.phone}"></td>
+                <td>
+                    <form action="/clientC/profile" method="post">
+                        <input type="hidden" name="client_id" th:value="${c.clientId}" />
+                        <button class = "submit-button" type="submit">Editar</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/invoiceC/showInvoicesFromClient" method="get">
+                        <input type="hidden" name="client_id" th:value="${c.clientId}" />
+                        <button class = "submit-button" type="submit">Facturas</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/clientC/delete" method="post">
+                        <input type="hidden" name="client_id" th:value="${c.clientId}" />
+                        <button class = "submit-button" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:unless="${not #lists.isEmpty(clientList)}">
+        <h2 class="title">RESULTADO VACÍO...</h2>
+    </div>
+    <div>
+        <h2 class="h2-links">Registrar nuevo cliente <a href="/clientC/create">aquí</a>.</h2>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

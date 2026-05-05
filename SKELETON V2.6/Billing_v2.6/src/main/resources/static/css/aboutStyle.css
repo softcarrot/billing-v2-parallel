@@ -1,0 +1,122 @@
+/*Color pallet
+    beige: #E3DCD2
+    salmon: #CC8B65
+    dark green: #013328
+    black: #100C0D
+*/
+
+.container{
+    width: 70vw;
+    margin: auto;
+    display: flex;
+    font-size: 16.33px;
+    font-weight: normal;
+    align-items: center;
+    flex-direction: column;
+    font-family: Gopher_thin;
+    background-color: #E3DCD2;
+}
+
+.project-info{
+    width: 60vw;
+    text-align: center;
+}
+
+.team{
+    display: grid;
+    overflow: hidden;
+    border-radius: 10px;
+    grid-template-rows: 16.8vh;
+    grid-template-columns: repeat(3, 20vw);
+}
+
+#1{
+    grid-row: 1 / 1;
+    grid-column: 1 / 1;
+}
+#2{
+    grid-row: 1 / 1;
+    grid-column: 2 / 2;
+}
+#3{
+    grid-row: 1 / 1;
+    grid-column: 3 / 3;
+}
+
+.team-member{
+    width: 100%;
+    color: white;
+    display: block;
+    font-size: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    padding-top: 1.5vmin;
+}
+
+.team-member:last-child{
+    border-radius: 0 3vw 3vw 0;
+}
+.team-member:first-child{
+    border-radius: 3vw 0 0 3vw;
+}
+.team-member:nth-child(odd){
+    background-color: #CC8B65;
+}
+.team-member:nth-child(even){
+    background-color: #013328;
+}
+
+.aboutH1s{
+    width: 55vw;
+    padding: 20px;
+    text-align: center;
+    background-color: #E3DCD2;
+    box-shadow: inset 0px 0px 40px 40px #cbc0b1;
+    font-family: Integralcf_Regular;
+}
+
+.video-link{
+    left: 50%;
+    margin-top: 1vh;
+    position: absolute;
+    font-style: italic;
+    font-weight: bolder;
+    text-decoration: none;
+    font-family: Gopher_bold;
+    transform: translate(-50%, -50%);
+}
+
+.video-link:hover{
+    font-size: 18.33px;
+    transition: font-size ease-in-out .5s;
+}
+
+strong{
+    font-family: Gopher;
+}
+
+@font-face {
+    font-family: Gopher;
+    src: url("fonts/GopherText-Regular.otf");
+}
+
+@font-face {
+    font-family: Gopher_thin;
+    src: url("fonts/GopherText-Thin.otf");
+}
+
+@font-face {
+    font-family: Gopher_bold;
+    src: url("fonts/GopherText-Bold.otf");
+}
+
+@font-face {
+    font-family: Integralcf_Regular;
+    src: url("fonts/Integralcf-Regular.otf");
+}
+
+@font-face {
+    font-family: Integralcf_demiBold;
+    src: url("fonts/Integralcf-Demibold.otf");
+}

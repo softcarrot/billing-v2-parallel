@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Producto</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class="contenedor" id="createProducto">
+    <h2 class="title">Registrar Producto</h2>
+    <div class="inputbox">
+        <form action="/productC/saveNewProduct" th:object="${productNew}" method="Post">
+            <span style="color: #013328; font-family: Gopher">Provedor: </span>
+            <span style="color: #013328; font-family: Gopher" th:text="${session.userSession.name}"></span>
+            <div class="form-group">
+                <label style="color: #CC8B65;" >Id:</label>
+                <input type="text" id="id" name="id" th:field="*{id} "required>
+            </div>
+            <div class="form-group">
+                <label style="color: #CC8B65;" >Nombre:</label>
+                <input type="text" id="nombre" name="nombre" th:field="*{name} "required>
+            </div>
+            <div class="form-group">
+                <label style="color: #CC8B65;" for="precio">Precio:</label>
+                <input type="text" id="precio" name="precio" th:field="*{price}" required pattern="\d+(\.\d+)?" title="Ingrese un número válido">
+            </div>
+
+            <input type="submit" value="Registrar">
+        </form>
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

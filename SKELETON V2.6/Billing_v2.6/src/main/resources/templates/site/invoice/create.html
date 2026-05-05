@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación</title>
+    <link rel="stylesheet" href="/css/headerStyle.css">
+    <link rel="stylesheet" href="/css/footerStyle.css">
+    <link rel="stylesheet" href="/css/aboutStyle.css">
+    <link rel="stylesheet" href="/css/globalStyle.css">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<div class = "contenedorFactura">
+    <div class="inputbox">
+        <h2 class = "title">Facturar</h2>
+        <div class = "clienteName">
+            <p style="color: #095623;">
+                <strong style="text-decoration: underline;">Proveedor:</strong>
+                <span th:text="'&nbsp' + ${session.userSession.name}"></span>
+            </p>
+            <p th:if="${invoice.getClientByClientId() != null}">
+                <strong style="text-decoration: underline">Cliente:</strong>
+                <span th:text="'&nbsp' + ${invoice.clientByClientId.name}"></span>
+            </p>
+        </div>
+        <form action="/clientC/search" method="get">
+            <input type="text" name="clientFilter" placeholder="Buscar cliente">
+            <button class = "submit-button" type="submit">Buscar cliente</button>
+        </form>
+        <form action="/productC/search" method="get">
+            <input style="margin-left: 1vmin;" type="text" name="productFilter" placeholder="Buscar producto">
+            <button class ="submit-button" type="submit">Buscar producto</button>
+        </form>
+    </div>
+    <div class="containerFactura">
+        <div th:if="${invoice.invoiceDetailsByInvoiceId != null and !invoice.invoiceDetailsByInvoiceId.isEmpty()}">
+            <h3 class ="titleH2">Detalles de la Factura</h3>
+            <div style="text-align: center">
+                <div style="display: inline-block; vertical-align: middle">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>Subtotal</th>
+                            <th>Agregar</th>
+                            <th>Eliminar</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each="detail : ${invoice.invoiceDetailsByInvoiceId}">
+                            <td><span th:text="${detail.getProductByProductId().id}"></span></td>
+                            <td><span th:text="${detail.getProductByProductId().name}"></span></td>
+                            <td><span th:text="${detail.quantity}"></span></td>
+                            <td><span th:text="${detail.getProductByProductId().price}"></span></td>
+                            <td><span th:text="${detail.price}"></span></td>
+                            <td>
+                                <form action="/productC/addProductOnInvoice" method="post">
+                                    <input type="hidden" name="product_id" th:value="${detail.productByProductId.productId}" />
+                                    <button class="submit-button" type="submit">+</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form action="/productC/removeProductOnInvoice" method="post">
+                                    <input type="hidden" name="product_id" th:value="${detail.productByProductId.productId}" />
+                                    <button class="submit-button" type="submit">-</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr class="total">
+                            <td colspan="5"></td>
+                            <td>Total:</td>
+                            <td th:text="${invoice.totalInvoice()}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <form action="/invoiceC/saveInvoice" method="get">
+                        <button class="submit-button" type="submit">Enviar Factura Electrónica</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

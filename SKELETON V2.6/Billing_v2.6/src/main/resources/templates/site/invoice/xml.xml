@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FacturaElectronica xmlns:th="http://www.thymeleaf.org">
+    <Clave>50612082000011076040100100001010000001832116540079</Clave>
+    <CodigoActividad>851202</CodigoActividad>
+    <NumeroConsecutivo>00100001010000001832</NumeroConsecutivo>
+    <FechaEmision th:text="${invoice.date}"></FechaEmision>
+    <Emisor>
+        <Nombre th:text="${invoice.clientByClientId.userByUserId.name}"></Nombre>
+        <Identificacion>
+            <Tipo>01</Tipo>
+            <Numero th:text="${invoice.clientByClientId.userByUserId.id}"></Numero>
+        </Identificacion>
+        <NombreComercial th:text="${invoice.clientByClientId.name != null ? invoice.clientByClientId.name : ''}"></NombreComercial>
+        <!-- Agrega otros campos del emisor si es necesario -->
+    </Emisor>
+    <!-- Agrega otros elementos según sea necesario -->
+    <DetalleServicio>
+        <th:block th:each="detail : ${invoice.invoiceDetailsByInvoiceId}">
+            <Detalle>
+                <Producto th:text="${detail.productByProductId.name}"></Producto>
+                <Cantidad th:text="${detail.quantity}"></Cantidad>
+                <PrecioUnitario th:text="${detail.productByProductId.price}"></PrecioUnitario>
+            </Detalle>
+        </th:block>
+    </DetalleServicio>
+    <ResumenFactura>
+        <Total>${invoice.total}</Total>
+        <!-- Agrega otros datos de resumen de factura si es necesario -->
+    </ResumenFactura>
+</FacturaElectronica>
+
