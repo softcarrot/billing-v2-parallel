@@ -12,6 +12,7 @@ import org.billing_v2.entities.Invoice;
 import org.billing_v2.entities.InvoiceDetail;
 import org.billing_v2.entities.User;
 import org.billing_v2.logic.Constants;
+import org.billing_v2.logic.ThreadBenchmark;
 import org.billing_v2.service.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -39,9 +40,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.Locale;
 import java.util.Map;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 @org.springframework.stereotype.Controller("invoiceController")
@@ -81,7 +80,7 @@ public class InvoiceController {
                 }
             }
 
-            printThreadBenchmarks(times);
+            ThreadBenchmark.print("invoiceC/showAllInvoices", times);
             model.addAttribute(Constants.INVOICE_LIST,invoices);
             return "site/invoice/list";
         }catch (Exception e){
@@ -106,26 +105,6 @@ public class InvoiceController {
         }
     }
 
-    private void printThreadBenchmarks(Map<Integer, Long> times) {
-        long baseline = times.getOrDefault(1, 1L);
-        System.out.println("\nTabla de tiempos");
-        System.out.printf("%-8s %-12s %-8s%n", "#Hilos", "Tiempo(ms)", "Speedup");
-        for (Map.Entry<Integer, Long> entry : times.entrySet()) {
-            double speedup = (double) baseline / Math.max(1L, entry.getValue());
-            System.out.printf(
-                    Locale.US,
-                    "%-8d %-12d %.4f%n",
-                    entry.getKey(),
-                    entry.getValue(),
-                    speedup
-            );
-        }
-    }
-
-    private void printThreadBenchmarks(String label, Map<Integer, Long> times) {
-        System.out.println("\nBenchmark: " + label);
-        printThreadBenchmarks(times);
-    }
     @GetMapping("/invoiceC/saveInvoice")
     public String saveInvoice(HttpSession session, Model model) {  // REVISARRRRRRRRRR
         try{
@@ -159,7 +138,7 @@ public class InvoiceController {
     public void pdf(@RequestParam("invoice_id") int invoiceId, HttpServletResponse response) {
 
         try {
-            Invoice invoice = runBenchmark(
+            Invoice invoice = ThreadBenchmark.run(
                     "invoice/pdf",
                     () -> CompletableFuture
                             .supplyAsync(() -> service.readInvoice(invoiceId))
@@ -197,7 +176,7 @@ public class InvoiceController {
     }
     @GetMapping("/invoiceC/xml")
     public void xml(@RequestParam("invoice_id") int invoiceId, HttpServletResponse res) throws Exception {
-        Invoice invoice = runBenchmark(
+        Invoice invoice = ThreadBenchmark.run(
                 "invoiceC/xml",
                 () -> CompletableFuture
                         .supplyAsync(() -> service.readInvoice(invoiceId))
@@ -225,29 +204,6 @@ public class InvoiceController {
         writer.close();
     }
 
-    private <T> T runBenchmark(String label, Supplier<T> task) {
-        int[] threadOptions = {1, 2, 4, 8};
-        Map<Integer, Long> times = new LinkedHashMap<>();
-        T result = null;
-
-        for (int threadCount : threadOptions) {
-            ExecutorService executor = Executors.newFixedThreadPool(threadCount);
-            long start = System.nanoTime();
-            try {
-                T current = CompletableFuture.supplyAsync(task::get, executor).join();
-                long elapsedMs = (System.nanoTime() - start) / 1_000_000;
-                times.put(threadCount, elapsedMs);
-                if (threadCount == 4) {
-                    result = current;
-                }
-            } finally {
-                executor.shutdown();
-            }
-        }
-
-        printThreadBenchmarks(label, times);
-        return result;
-    }
     @GetMapping("/invoiceC/searchInvoice")
     public String searchInvoice(@RequestParam(value = "total", required = false) String totalFilter,
                                 HttpSession session, Model model) {

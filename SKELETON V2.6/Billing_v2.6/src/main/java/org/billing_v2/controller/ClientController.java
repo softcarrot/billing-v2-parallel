@@ -5,20 +5,15 @@ import org.billing_v2.entities.Client;
 import org.billing_v2.entities.Invoice;
 import org.billing_v2.entities.User;
 import org.billing_v2.logic.Constants;
+import org.billing_v2.logic.ThreadBenchmark;
 import org.billing_v2.service.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.Locale;
-import java.util.Map;
-import java.util.function.Supplier;
 
 @org.springframework.stereotype.Controller("clientController")
 @SessionAttributes({Constants.CLIENT_LIST,Constants.CLIENT_EDIT,Constants.CLIENT_NEW,Constants.CLIENT_SEARCH_RESPONSE})
@@ -34,7 +29,7 @@ public class ClientController {
     public String list(HttpSession session, Model model) {
         try {
             User user = (User) session.getAttribute(Constants.USER_SESSION);
-            List<Client> clients = runBenchmark(
+            List<Client> clients = ThreadBenchmark.run(
                     "clientC/list",
                     () -> CompletableFuture
                             .supplyAsync(() -> service.findAllClientByUserId(user.getUserId()))
@@ -144,46 +139,5 @@ public class ClientController {
         model.addAttribute(Constants.CLIENT_LIST, response);
         return "site/client/list";
     }
-
-    private <T> T runBenchmark(String label, Supplier<T> task) {
-        int[] threadOptions = {1, 2, 4, 8};
-        Map<Integer, Long> times = new LinkedHashMap<>();
-        T result = null;
-
-        for (int threadCount : threadOptions) {
-            ExecutorService executor = Executors.newFixedThreadPool(threadCount);
-            long start = System.nanoTime();
-            try {
-                T current = CompletableFuture.supplyAsync(task::get, executor).join();
-                long elapsedMs = (System.nanoTime() - start) / 1_000_000;
-                times.put(threadCount, elapsedMs);
-                if (threadCount == 4) {
-                    result = current;
-                }
-            } finally {
-                executor.shutdown();
-            }
-        }
-
-        printThreadBenchmarks(label, times);
-        return result;
-    }
-
-    private void printThreadBenchmarks(String label, Map<Integer, Long> times) {
-        long baseline = times.getOrDefault(1, 1L);
-        System.out.println("\nTabla de tiempos - " + label);
-        System.out.printf("%-8s %-12s %-8s%n", "#Hilos", "Tiempo(ms)", "Speedup");
-        for (Map.Entry<Integer, Long> entry : times.entrySet()) {
-            double speedup = (double) baseline / Math.max(1L, entry.getValue());
-            System.out.printf(
-                    Locale.US,
-                    "%-8d %-12d %.4f%n",
-                    entry.getKey(),
-                    entry.getValue(),
-                    speedup
-            );
-        }
-    }
-
 
 }
